@@ -4,38 +4,42 @@ A front-end demo of a clothing store: browse a product catalog by category, add 
 
 ## Features
 
-- Product catalog with category filters and item counts
-- Shopping bag drawer: add, remove and change quantity, with subtotal and total
-- Interactive 3D hero scene (Three.js)
-- Responsive layout
+- Soft pastel storefront: hero, category chips with counts, product search, 9-item catalog
+- Shopping bag drawer: add, remove, change quantity (max 20), subtotal; focus is kept inside the drawer and Esc closes it
+- **The bag is remembered** in your browser (`localStorage`), corrupt stored data is ignored
+- Smooth scrolling and gentle entrance animations; both switch off with `prefers-reduced-motion`
+- Unit tests for the cart logic
+
+The earlier version's Three.js hero was removed in this redesign; there are no third-party scripts now.
 
 ## Technologies
 
-- HTML5, CSS3, vanilla JavaScript
-- [Three.js](https://threejs.org/) r128 (loaded from cdnjs)
-- Google Fonts
-- Product photos hosted on Unsplash
+HTML5, CSS3, vanilla JavaScript (no build step), Google Fonts, product photos hosted on Unsplash. Tests use Node's built-in runner (`npm test`).
 
 ## Getting started
 
 ```bash
 git clone https://github.com/benalayarania/shop.git
 cd shop
+npm test
 ```
 
-Open `index.html` in a browser, or serve it with `python -m http.server 8080`. An internet connection is required for the CDN libraries, fonts and product images.
+Open `index.html`, or serve it with `python -m http.server 8080`. An internet connection is required for fonts and product images.
 
 ## Project structure
 
 ```
 .
-├── index.html   # Markup, styles, product data and cart logic
-└── README.md
+├── index.html
+├── css/style.css
+├── js/logic.js    # cart maths, filtering, stored-data validation
+├── js/app.js      # catalog data and UI
+└── tests/logic.test.js
 ```
 
 ## Scope and limitations
 
-This is a **front-end demo**. There is no backend, checkout, payment or user account; the cart lives in memory and resets on reload. Products are sample data defined in the page.
+This is a **front-end demo**. There is no backend, checkout, payment or user account; the bag is stored only in your browser. Products are sample data defined in the page.
 
 ## Future improvements
 

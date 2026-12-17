@@ -52,6 +52,10 @@ This is a **front-end demo**. There is no backend, checkout, payment or user acc
 
 Product images are loaded from [Unsplash](https://unsplash.com/); please review Unsplash's license terms and credit photographers before any commercial use.
 
+## License
+
+Released under the [MIT License](LICENSE). Product photos are hosted by Unsplash and remain under the Unsplash license; they are not covered by this license.
+
 ## Author
 
 Rania Ben Alaya — [@benalayarania](https://github.com/benalayarania)
